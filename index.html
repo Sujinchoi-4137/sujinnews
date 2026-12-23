@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>캠핑 시장·브랜드 뉴스</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root{
+  --bg:#f6f7f4; --card:#ffffff; --ink:#1e2a22; --muted:#6b7a70; --line:#e3e8e2;
+  --accent:#2f6b3f; --accent-soft:#e8f2ea; --warn:#b4552d; --warn-soft:#fdf0e8;
+  --global:#2b5d8a; --global-soft:#e7f0f7; --market:#7a5ea8; --market-soft:#f1ebf8; --policy:#8a6d2b; --policy-soft:#f7f1e2;
+  --radius:14px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Pretendard Variable',Pretendard,-apple-system,BlinkMacSystemFont,'Segoe UI','Malgun Gothic',sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;font-size:15px}
+a{color:inherit}
+.wrap{max-width:860px;margin:0 auto;padding:0 16px}
+
+/* ── masthead ─────────────────────────── */
+.masthead{background:linear-gradient(135deg,#22402c 0%,#2f6b3f 60%,#3e7d4e 100%);color:#fff;padding:28px 0 22px}
+.masthead-inner{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap}
+.masthead h1{font-size:26px;font-weight:800;letter-spacing:-.02em}
+.masthead .sub{font-size:13px;opacity:.85;margin-top:4px}
+.masthead-side{display:flex;flex-direction:column;align-items:flex-end;gap:6px}
+.updated{font-size:13px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);padding:4px 12px;border-radius:999px}
+.today-btn{font-size:12px;color:#fff;background:transparent;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:4px 12px;cursor:pointer}
+.today-btn:hover{background:rgba(255,255,255,.15)}
+
+/* ── controls ─────────────────────────── */
+.controls{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line);padding:10px 0 0}
+.controls-inner{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding-bottom:10px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}
+.tab{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:5px 14px;font-size:13px;cursor:pointer;color:var(--muted)}
+.tab.on{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600}
+.ctl-btns{display:flex;gap:6px;margin-left:auto;align-items:center}
+.star-filter{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:5px 14px;font-size:13px;cursor:pointer;color:var(--muted)}
+.star-filter.on{background:var(--policy);border-color:var(--policy);color:#fff}
+.search{flex:1;min-width:200px}
+.search input{width:100%;border:1px solid var(--line);border-radius:999px;padding:7px 16px;font-size:13px;background:var(--card);font-family:inherit}
+.search input:focus{outline:2px solid var(--accent-soft);border-color:var(--accent)}
+
+/* ── feed ─────────────────────────────── */
+main{padding:24px 0 40px}
+.day-head{display:flex;align-items:center;gap:10px;margin:26px 0 12px}
+.day-head:first-child{margin-top:0}
+.day-head .d{font-weight:800;font-size:16px;color:var(--accent)}
+.day-head .n{font-size:12px;color:var(--muted)}
+.day-head::after{content:"";flex:1;height:1px;background:var(--line)}
+article{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px;margin-bottom:12px;transition:box-shadow .15s}
+article:hover{box-shadow:0 3px 14px rgba(30,42,34,.07)}
+article.starred{border-color:#e6c34d;background:#fffdf4}
+.a-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+.badge{font-size:11px;font-weight:700;padding:2px 9px;border-radius:999px}
+.b-dom{background:var(--accent-soft);color:var(--accent)}
+.b-glb{background:var(--global-soft);color:var(--global)}
+.b-mkt{background:var(--market-soft);color:var(--market)}
+.b-pol{background:var(--policy-soft);color:var(--policy)}
+.brand{font-size:12px;color:var(--muted);font-weight:600}
+.star{margin-left:auto;background:none;border:none;font-size:17px;cursor:pointer;color:#d5d8d0;line-height:1}
+.star.on{color:#e6b422}
+h2.a-title{font-size:16px;font-weight:700;letter-spacing:-.01em}
+h2.a-title a{text-decoration:none;color:var(--ink)}
+h2.a-title a:hover{color:var(--accent);text-decoration:underline}
+.summary{font-size:13.5px;color:#42503f;margin-top:6px}
+.a-meta{margin-top:8px;font-size:12px;color:var(--muted);display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.src{text-decoration:none;border-bottom:1px dotted var(--muted)}
+.empty{text-align:center;color:var(--muted);padding:50px 0;font-size:14px}
+
+/* ── footer / guide ───────────────────── */
+.foot{border-top:1px solid var(--line);padding:22px 0 50px;font-size:12.5px;color:var(--muted);background:var(--card)}
+.foot p{margin-bottom:8px}
+details.guide{margin-top:10px;border:1px solid var(--line);border-radius:var(--radius);padding:12px 16px;background:var(--bg)}
+details.guide summary{cursor:pointer;font-weight:700;color:var(--accent);font-size:13px}
+details.guide ol{padding-left:20px;margin-top:8px}
+details.guide li{margin-bottom:6px}
+code{background:#eef1ec;border-radius:5px;padding:1px 6px;font-size:12px}
+@media(max-width:640px){
+  .masthead h1{font-size:21px}
+  .ctl-btns{margin-left:0}
+}
+</style>
+</head>
+<body>
+
+<header class="masthead">
+  <div class="wrap masthead-inner">
+    <div>
+      <h1>🏕️ 캠핑 시장·브랜드 뉴스</h1>
+      <p class="sub">국내외 주요 캠핑 브랜드의 시장동향과 주요 이슈를 매일 업데이트합니다</p>
+    </div>
+    <div class="masthead-side">
+      <p class="updated" id="updated"></p>
+      <button type="button" class="today-btn" id="jump-latest">← 최신 기사로</button>
+    </div>
+  </div>
+</header>
+
+<nav class="controls" aria-label="기사 분류">
+  <div class="wrap controls-inner">
+    <div class="tabs" id="tabs" role="tablist"></div>
+    <div class="ctl-btns">
+      <button type="button" class="star-filter" id="star-filter" aria-pressed="false" title="중요 표시한 기사만 보기 (이 브라우저에만 저장)">★ 중요</button>
+    </div>
+    <label class="search">
+      <span style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">기사 검색</span>
+      <input id="query" type="search" placeholder="브랜드명, 키워드 검색">
+    </label>
+  </div>
+</nav>
+
+<main class="wrap">
+  <div id="feed" aria-live="polite"></div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <p>★ 중요 표시와 메모는 이 브라우저에만 저장됩니다. 평일 오전 새 기사를 모아 반영합니다. 요약은 기사 원문 내용만 담으며, 자세한 내용은 제목을 눌러 원문에서 확인하세요.</p>
+    <details class="guide">
+      <summary>📰 매일 업데이트하는 방법 (관리자 가이드)</summary>
+      <ol>
+        <li>이 파일을 텍스트 편집기로 열고 상단의 <code>const ARTICLES = [</code> 블록으로 이동합니다.</li>
+        <li>배열 <b>맨 앞에</b> 새 기사 객체를 추가합니다:
+          <br><code>{ "date": "2026-12-24", "cat": "domestic", "brand": "콜오얏", "title": "기사 제목", "url": "원문 링크", "source": "언론사", "summary": "요약 (2~3문장)", "star": false }</code></li>
+        <li><code>cat</code> 분류: <code>domestic</code> 국내 브랜드 · <code>global</code> 해외 브랜드 · <code>market</code> 유통·시장 · <code>policy</code> 정책·산업</li>
+        <li>파일을 저장해 GitHub Pages(또는 호스팅)에 푸시하면 즉시 반영됩니다. 가장 오래된 기사는 배열 뒤에서 정리하면 유지됩니다.</li>
+      </ol>
+    </details>
+  </div>
+</footer>
+
+<script>
+/* ═══════════════════════════════════════════════════════════════
+   매일 업데이트하는 부분 — 새 기사를 배열 맨 앞에 추가하세요.
+   cat: domestic(국내 브랜드) | global(해외 브랜드) | market(유통·시장) | policy(정책·산업)
+   ═══════════════════════════════════════════════════════════════ */
+const ARTICLES = [
+  {
+    date: "2026-12-08", cat: "domestic", brand: "헬리녹스",
+    title: "헬리녹스, 11개월 만에 전년 매출 돌파…올해 700억 달성 눈앞",
+    url: "https://mai.mk.co.kr/news/briefing/commentary/12229968/company",
+    source: "매일경제 AI",
+    summary: "헬리녹스의 올해 1~11월 글로벌 기어 사업 누적 매출은 666억원으로, 작년과 재작년 연간 매출 기록을 모두 넘어섰다. 캠핑용품 업계 침체 속에서도 상대적 선전을 이어가는 흐름."
+  },
+  {
+    date: "2026-12-18", cat: "policy", brand: "지자체",
+    title: "창녕 우포늪 야영장 개장…체류형 생태관광 거점 육성",
+    url: "https://www.yna.co.kr/view/AKR20261218110700052",
+    source: "연합뉴스",
+    summary: "창녕군이 우포늪 인근 야영장을 개장했다. 오토캠핑장 14면, 글램핑 7동, 카라반 6대 등 시설을 갖춰 지역 관광 거점으로 육성한다는 계획."
+  },
+  {
+    date: "2026-12-07", cat: "market", brand: "야영장 업계",
+    title: "야영장 이용료 할인·연박 할인…고객 확보 경쟁 가열",
+    url: "https://www.sukbakmagazine.com/news/articleView.html?idxno=70332",
+    source: "숙박매거진 (한국경제 보도 인용)",
+    summary: "일부 야영장에서 이용료 할인과 연박 할인, 1박 예약조건 완화 등으로 고객 확보에 나서고 있다. 수요 둔화 속 캠핑장 간 경쟁이 심화되는 양상."
+  },
+  {
+    date: "2026-12-12", cat: "policy", brand: "캠핑산업",
+    title: "방한 관광객 2,000만 명 시대, 캠핑산업의 새로운 기회는?",
+    url: "https://www.sukbakmagazine.com/news/articleView.html?idxno=70329",
+    source: "숙박매거진 K-캠핑브리프",
+    summary: "2026년 11월 방한 외국인 관광객이 사상 최초 2,000만 명을 돌파. 글램핑·카라반 등 체류형 상품과 연계한 K-캠핑산업의 해외 수요 공략 전략이 화두."
+  },
+  {
+    date: "2026-12-05", cat: "global", brand: "Coleman",
+    title: "콜맨, 2구 버너 리콜…2024년 1월~2026년 7월 생산분 대상",
+    url: "https://rvmiles.com/coleman-two-burner-camping-stove-recall-424-425/",
+    source: "RV Miles",
+    summary: "콜맨이 모델 424 듀얼퓨얼·425 싱글퓨얼 2구 캠핑 버너를 리콜했다. 32건의 사고 신고 접수에 따른 조치로, 해당 생산 기간 제품의 사용 중단을 안내."
+  },
+  {
+    date: "2026-12-03", cat: "global", brand: "Coleman (캠핑월드)",
+    title: "콜맨 브랜드 트레일러, 미국 신규 판매 1위 기록 유지",
+    url: "https://rv-pro.com/camping-worlds-coleman-brand-momentum-continues/",
+    source: "RV PRO",
+    summary: "캠핑월드 홀딩스가 콜맨 브랜드 여행 트레일러가 미국 내 신규 판매 1위를 다시 기록했다고 발표. RV·트레일러 부문에서 콜맨 브랜드의 모멘텀이 이어지고 있음."
+  },
+  {
+    date: "2026-12-01", cat: "global", brand: "YETI·Columbia 등",
+    title: "아웃도어 브랜드, 관세 환급 수십억 달러 수령…가격 인하 여지",
+    url: "https://gearjunkie.com/outdoor/outdoor-brands-tariff-refunds-prices",
+    source: "GearJunkie",
+    summary: "2026년 들어 YETI, 컬럼비아, 노스페이스 등 주요 아웃도어 브랜드가 대규모 관세 환급을 받았다. 환급액이 소비자 가격 인하로 이어질지에 대한 관심이 주목됨."
+  },
+  {
+    date: "2026-11-28", cat: "global", brand: "Snow Peak",
+    title: "스노우피크, 울트라 럭셔리 리클라이닝 캠프체어 공개",
+    url: "https://www.gearpatrol.com/outdoors/snow-peak-reclining-camp-chair-wide/",
+    source: "Gear Patrol",
+    summary: "스노우피크가 프리미엄 리클라이닝 캠프체어 와이드 모델을 공개했다. 약 12kg의 중량감에도 고급스러운 완급 조절 설계로 프리미엄 세그먼트 공략."
+  },
+  {
+    date: "2026-11-16", cat: "market", brand: "캠핑업계 전반",
+    title: "중국산 저가 용품 유입에 캠핑업계 실적 악화…차박·글램핑 트렌드 겹화",
+    url: "https://biz.chosun.com/distribution/channel/2025/11/16/M4QS4PEUPNALXIBAKYHLVUW7UA/",
+    source: "조선비즈",
+    summary: "차박·글램핑 등 장비 수요가 적은 캠핑 스타일이 트렌드로 자리 잡고, 알리익스프레스·테무 등 중국 이커머스의 저가 용품 유입까지 겹치며 국내 캠핑용품 업체 실적이 악화되고 있음."
+  },
+  {
+    date: "2026-07-17", cat: "market", brand: "캠핑 시장",
+    title: "캠핑 인구 634만→546만 급감…'7조 캠핑 제국'의 몰락",
+    url: "https://www.chosun.com/economy/smb-venture/2026/07/17/XTP6WL2GSBASVGNGBPZ7TCXKDU/",
+    source: "조선일보",
+    summary: "국내 캠핑 인구가 2023년 634만 명을 정점으로 546만 명으로 13.9%(88만 명) 감소. 캠핑 시장 조정기에 진입한 가운데 대형 캠핑장 자산 매물이 늘어나는 등 구조 재편이 가속화."
+  },
+  {
+    date: "2026-02-20", cat: "domestic", brand: "K2코리아",
+    title: "K2코리아, 덴마크 프리미엄 캠핑 브랜드 '노르디스크' 국내 수입사업권 확보",
+    url: "https://news.bizwatch.co.kr/article/consumer/2026/02/20/0030",
+    source: "비즈왓치",
+    summary: "K2코리아그룹이 노르디스크의 국내 캠핑용품 수입 사업권을 확보했다. 아웃도어 중심 포트폴리오에서 캠핑 카테고리를 확대하는 전략으로, 2023년부터 이어온 캠핑 사업 확장의 연장선."
+  },
+  {
+    date: "2026-03-25", cat: "policy", brand: "캠핑산업",
+    title: "The Dyrt 2026 글로벌 캠핑산업 보고서…국내 시장 '침체' 아닌 '조정' 해석",
+    url: "https://www.koreacia.com/forum/view/1432474",
+    source: "한국캠핑산업협회",
+    summary: "The Dyrt의 2026 캠핑 리포트 분석에 따르면 국내 캠핑 시장은 코로나19 이후 급성장기 이후 조정 국면에 들었지만, 수요 자체가 감소한 것이 아니라 형태가 바뀌는 것으로 해석됨."
+  }
+];
+
+/* ═══ 이하 렌더링 로직 — 수정 불필요 ═══ */
+const CATS = [
+  {id:"all", label:"전체"},
+  {id:"domestic", label:"국내 브랜드", cls:"b-dom"},
+  {id:"global", label:"해외 브랜드", cls:"b-glb"},
+  {id:"market", label:"유통·시장", cls:"b-mkt"},
+  {id:"policy", label:"정책·산업", cls:"b-pol"}
+];
+const BADGE = {domestic:"국내 브랜드",global:"해외 브랜드",market:"유통·시장",policy:"정책·산업"};
+const CLS = {domestic:"b-dom",global:"b-glb",market:"b-mkt",policy:"b-pol"};
+
+let curCat="all", starOnly=false, q="";
+const starState = JSON.parse(localStorage.getItem("camp-star")||"{}");
+
+function fmtDate(d){
+  const [y,m,dd]=d.split("-");
+  const day=["일","월","화","수","목","금","토"][new Date(d).getDay()];
+  return `${y}년 ${m}월 ${dd}일 (${day})`;
+}
+
+function render(){
+  const feed=document.getElementById("feed");
+  const list=ARTICLES.filter(a=>
+    (curCat==="all"||a.cat===curCat) &&
+    (!starOnly||starState[a.url]) &&
+    (!q||(a.title+a.brand+a.summary+a.source).toLowerCase().includes(q))
+  );
+  if(!list.length){feed.innerHTML='<p class="empty">조건에 맞는 기사가 없습니다.</p>';return}
+  let html="",lastDate="";
+  for(const a of list){
+    if(a.date!==lastDate){
+      lastDate=a.date;
+      const n=ARTICLES.filter(x=>x.date===a.date).length;
+      html+=`<div class="day-head"><span class="d">${fmtDate(a.date)}</span><span class="n">${n}건</span></div>`;
+    }
+    const starred=!!starState[a.url];
+    html+=`<article class="${starred?'starred':''}">
+      <div class="a-top">
+        <span class="badge ${CLS[a.cat]}">${BADGE[a.cat]}</span>
+        <span class="brand">${a.brand}</span>
+        <button class="star ${starred?'on':''}" data-url="${a.url}" title="중요 표시">★</button>
+      </div>
+      <h2 class="a-title"><a href="${a.url}" target="_blank" rel="noopener noreferrer">${a.title}</a></h2>
+      <p class="summary">${a.summary}</p>
+      <div class="a-meta">출처: <a class="src" href="${a.url}" target="_blank" rel="noopener noreferrer">${a.source}</a></div>
+    </article>`;
+  }
+  feed.innerHTML=html;
+  feed.querySelectorAll(".star").forEach(b=>b.addEventListener("click",()=>{
+    const u=b.dataset.url;
+    starState[u]=!starState[u];
+    if(!starState[u]) delete starState[u];
+    localStorage.setItem("camp-star",JSON.stringify(starState));
+    render();
+  }));
+}
+
+function renderTabs(){
+  document.getElementById("tabs").innerHTML=CATS.map(c=>
+    `<button class="tab ${c.id===curCat?'on':''}" data-cat="${c.id}" role="tab">${c.label}</button>`).join("");
+  document.querySelectorAll(".tab").forEach(t=>t.addEventListener("click",()=>{
+    curCat=t.dataset.cat;renderTabs();render();
+  }));
+}
+
+document.getElementById("query").addEventListener("input",e=>{q=e.target.value.trim().toLowerCase();render()});
+document.getElementById("star-filter").addEventListener("click",e=>{
+  starOnly=!starOnly;e.target.classList.toggle("on",starOnly);
+  e.target.setAttribute("aria-pressed",starOnly);render();
+});
+document.getElementById("jump-latest").addEventListener("click",()=>{
+  curCat="all";starOnly=false;q="";document.getElementById("query").value="";
+  const sf=document.getElementById("star-filter");sf.classList.remove("on");sf.setAttribute("aria-pressed","false");
+  renderTabs();render();window.scrollTo({top:0,behavior:"smooth"});
+});
+
+const latest=ARTICLES[0];
+document.getElementById("updated").textContent=latest?`최종 업데이트: ${fmtDate(latest.date)}`:"기사 없음";
+renderTabs();render();
+</script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"4edd5f8ec12a48cfa682ab8261b80a79","spa":2}' crossorigin="anonymous"></script>
+</body>
+</html>
